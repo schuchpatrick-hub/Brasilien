@@ -1,4 +1,6 @@
 <script>
+const LITE = document.documentElement.classList.contains('br-lite');   // Reise-App: nur Reise-Infos, ohne Spaß-Teile (Kino, Kart, Spiele …)
+
 /* TRIP wird von tools/build.py aus web/trip.json eingesetzt. */
 const TRIP = %%TRIP%%;
 const TZ = 'America/Sao_Paulo';
@@ -279,8 +281,9 @@ function renderToday() {
     html = '<div class="kicker">' + esc(gName(G)) + ' · Countdown</div>' +
       '<div class="big">Noch ' + n + (n === 1 ? ' Tag' : ' Tage') + '<small>bis zum Abflug am ' + fmtDay(first).wd + ' ' + fmtDay(first).dm + ' · erster Stopp: ' + esc(list.find(d => !['München', 'Abflug'].includes(d.place))?.place || d0.place) + '</small></div>' +
       itemsHtml(d0.items) +
+      (LITE ? (n <= 7 ? '<div class="next">📥 Vor dem Abflug: <a href="#downloads">Kalender aufs Handy holen</a>, die App geht auch ohne Netz.</div>' : '') :
       '<div class="next">🎁 <a href="#kalender">Heutiges Türchen öffnen</a> · ⏳ <a href="#kapsel">Zeitkapsel</a>' +
-      (n <= 7 ? '<br>📥 Vor dem Abflug: <a href="#downloads">PDF und Kalender aufs Handy laden</a>, die Seite selbst braucht Internet.' : '') + '</div>';
+      (n <= 7 ? '<br>📥 Vor dem Abflug: <a href="#downloads">PDF und Kalender aufs Handy laden</a>, die Seite selbst braucht Internet.' : '') + '</div>');
   } else if (t > last) {
     html = '<div class="kicker">' + esc(gName(G)) + '</div><div class="big">Tchau, Brasil<small>Die Reise ist vorbei. Obrigado und willkommen zurück!</small></div>';
   } else {
@@ -597,8 +600,8 @@ document.getElementById('gcal').innerHTML = TRIP.days.flatMap(d => d.items.filte
     if (hide) { box.remove(); return; }
     const inst = standalone ? '' : deferred ? '<button type="button" class="btn" data-app-inst>📲 Als App installieren</button>' :
       '<span class="app-how">' + (ios ? 'Installieren: in Safari unten auf <b>Teilen</b> ⬆️, dann <b>„Zum Home-Bildschirm“</b>.' : 'Installieren: im Browser-Menü ⋮ <b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.') + '</span>';
-    box.innerHTML = '<div><b>📱 Reise-App</b> · Tage, Flüge, Karte, Sprachführer, Real-Rechner, Packlisten und Kalender gehen auch <b>ohne Netz</b>. ' +
-      'Drinks, Spiele, Zeitkapsel, Live-Kart und Crew-Fotos gibt es nur auf der <a href="https://claude.ai/artifact/3MHzcPCtQJY7Kx5XUHDGZE" target="_blank" rel="noopener">Claude-Seite</a>.</div>' +
+    box.innerHTML = '<div><b>📱 Reise-App</b> · nur das Wichtige für die Reise: Tage, Flüge, Karte, Infos, Sprachführer, Real-Rechner und Packlisten, auch <b>ohne Netz</b>. ' +
+      'Crew, Kino, Kart, Vorfreude, Spiele und Drinks gibt es auf der <a href="https://claude.ai/artifact/3MHzcPCtQJY7Kx5XUHDGZE" target="_blank" rel="noopener">Claude-Seite</a>.</div>' +
       '<div class="app-act">' + inst + '<button type="button" class="off-x" data-app-x aria-label="Hinweis ausblenden">×</button></div>';
   }
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; render(); });
@@ -7047,7 +7050,7 @@ function loadMod(n) {
   let act = 0; ['scroll', 'touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(ev => addEventListener(ev, () => { act = performance.now(); }, {passive: true, capture: true}));
   const quiet = f => performance.now() - act > 2500 ? idle(f) : setTimeout(() => quiet(f), 1500);
   const pre = () => { setTimeout(() => idle(() => loadMod('kart')), 2500); setTimeout(() => quiet(() => loadMod('samba').then(() => quiet(() => loadMod('serie')))), 7000); };
-  if (document.readyState === 'complete') pre(); else window.addEventListener('load', pre);
+  if (LITE) {} else if (document.readyState === 'complete') pre(); else window.addEventListener('load', pre);
   // Antippen, bevor der Teil geladen ist: erst laden, dann denselben Klick wiederholen
   document.addEventListener('click', e => { const t = e.target; if (!t.closest) return;
     const ns = t.closest('#kino') ? ['samba', 'serie'] : t.closest('#kartsec') ? ['kart'] : t.closest('[data-port]') ? ['serie'] : null;
@@ -7149,7 +7152,7 @@ setGroup(G);
     ['#rechner', 'Real-Rechner', e => 'Real-Rechner'], ['section > h2', 'Kapitel', e => txt(e)]];
   let IDX = [];
   function build() { document.body.classList.add('cv-all'); IDX = []; const seen = new Set();
-    SRC.forEach(([sel, sec, title]) => document.querySelectorAll(sel).forEach(el => { if (seen.has(el)) return; seen.add(el); const t = txt(el); if (t.length < 3) return; IDX.push({el, sec, title: title(el) || t.slice(0, 80), t, n: norm(t)}); })); }
+    SRC.forEach(([sel, sec, title]) => document.querySelectorAll(sel).forEach(el => { if (seen.has(el)) return; seen.add(el); if (LITE && el.closest('.lite-off, [data-tab="crew-tab"], [data-tab="kino-tab"], [data-tab="kart-tab"], [data-tab="vorfreude-tab"], [data-tab="spiele-tab"], [data-tab="drinks-tab"]')) return; const t = txt(el); if (t.length < 3) return; IDX.push({el, sec, title: title(el) || t.slice(0, 80), t, n: norm(t)}); })); }
   const hl = (t, ws) => { let h = esc(t); ws.forEach(w => { if (w.length < 2) return; h = h.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); }); return h; };
   function search() {
     const q = norm(inp.value).trim(), ws = q.split(' ').filter(Boolean); if (!ws.length) { res.innerHTML = ''; return; }

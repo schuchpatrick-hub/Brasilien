@@ -456,6 +456,7 @@ Push auf den Standard-Branch `claude/brazil-trip-overview-rqdl1r` die Seite zusa
 (Installieren-Knopf über `beforeinstallprompt`, iPhone-Anleitung, ausblendbar `br26.appNote`), PDF-Knopf lädt die Datei direkt, keine PDF-Hinweise vor
 Funkloch-Strecken, Crew-Fotos (nur im Artifact) werden ausgeblendet. Alles mit `db`/`room`/`user` (Drinks, Spiele, Zeitkapsel, Live-Kart, Bestenliste)
 geht nur auf claude.ai; die Seite zeigt dort bereits „Offline-Ansicht“. Öffentlich per Link erreichbar (wie das Repo), `noindex`.
+**Nur Reise-Infos** (Wunsch Patrick 22.12.): die App setzt `br-lite` am `<html>` (`LITE` in `page_script.html`). Per CSS ausgeblendet sind alle Kapitel/Reiter mit `data-tab` crew-tab, kino-tab, kart-tab, vorfreude-tab, spiele-tab, drinks-tab, die passenden Themen-Kacheln, „Ich bin …“, der Admin-Knopf und alles mit Klasse `lite-off` (Trenner „Crew & Spaß“, App-Kasten unter Downloads). Die Module (Kino, Kart) werden nicht vorgeladen und nicht offline gespeichert, die Suche findet nichts aus den ausgeblendeten Teilen, und der Heute-Kasten zeigt kein Türchen und keine Zeitkapsel. Die Claude-Seite bleibt vollständig.
 
 ## Kalenderdateien
 
