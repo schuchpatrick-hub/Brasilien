@@ -170,7 +170,7 @@ APP_HEAD = """<!doctype html>
 <meta name="apple-mobile-web-app-title" content="Brasilien">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script>window.BR_APP = true; if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+<script>window.BR_APP = true; document.documentElement.classList.add('br-lite'); if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </head><body>
 """
 
@@ -226,7 +226,7 @@ def build_app(page):
     # Grundausstattung für offline: Seite, Module, Fotos, PDF, Sprachführer-Ton (kurze MP3 mit Hash-Namen)
     rel = lambda f: os.path.relpath(f, os.path.join(ROOT, 'web')).replace(os.sep, '/')
     core = ['index.html', 'manifest.webmanifest', 'brasilien-reise.pdf'] + sorted(rel(f) for f in
-        glob.glob(os.path.join(ROOT, 'web', 'icons', '*.png')) + glob.glob(os.path.join(ROOT, 'web', 'mods', '*.js')) +
+        glob.glob(os.path.join(ROOT, 'web', 'icons', '*.png')) +   # Module (Kino, Kart) gehören nicht zur Reise-App
         glob.glob(os.path.join(ROOT, 'web', 'fotos', '*.jpg')) +
         [f for f in glob.glob(os.path.join(ROOT, 'web', 'audio', '*.mp3')) if re.fullmatch(r'[0-9a-f]{10}\.mp3', os.path.basename(f))])
     h = hashlib.sha1(page.encode('utf-8'))
