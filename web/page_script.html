@@ -428,6 +428,8 @@ function crewAv(ids) {
   return '<span class="pass-av">' + ids.map(id => { const p = TRIP.crew.find(c => c.id === id) || {name: id};
     return '<span title="' + esc(p.name) + '">' + (p.photo && !PRINT ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy">' : esc((p.name || '?')[0])) + '</span>'; }).join('') + '</span>';
 }
+// Gesichter an der Gruppenwahl im Kopf (wer gehört zu welcher Ansicht)
+if (!PRINT) document.querySelectorAll('.hero-seg [data-g]').forEach(b => { const ids = GROUP_IDS[b.dataset.g]; if (ids) b.insertAdjacentHTML('afterbegin', crewAv(ids).replace('pass-av', 'pass-av seg-av')); });
 function renderFlights() {
   const list = TRIP.flights.filter(f => G === 'all' || f.g === 'all' || f.g === G);
   const nB = list.filter(f => f.status === 'booked').length, nC = list.filter(f => f.status === 'check').length, nO = list.filter(f => f.status === 'open').length;
@@ -590,7 +592,7 @@ document.getElementById('gcal').innerHTML = TRIP.days.flatMap(d => d.items.filte
 /* ---------- App-Version (ohne Claude, GitHub Pages): Hinweis, Installieren, fehlende Crew-Fotos ---------- */
 (function () {
   if (!window.BR_APP || PRINT) return;
-  // Crew-Fotos gibt es nur auf der Claude-Seite: kaputte Bilder ausblenden
+  // nur die sechs Profilbilder liegen in der App; fehlende (z. B. Großansicht) ausblenden
   document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && /\/crew\//.test(t.src)) t.style.visibility = 'hidden'; }, true);
   let deferred = null, hide = false; try { hide = localStorage.getItem('br26.appNote') === '1'; } catch (e) {}
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -601,7 +603,7 @@ document.getElementById('gcal').innerHTML = TRIP.days.flatMap(d => d.items.filte
     const inst = standalone ? '' : deferred ? '<button type="button" class="btn" data-app-inst>📲 Als App installieren</button>' :
       '<span class="app-how">' + (ios ? 'Installieren: in Safari unten auf <b>Teilen</b> ⬆️, dann <b>„Zum Home-Bildschirm“</b>.' : 'Installieren: im Browser-Menü ⋮ <b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.') + '</span>';
     box.innerHTML = '<div><b>📱 Reise-App</b> · nur das Wichtige für die Reise: Tage, Flüge, Karte, Infos, Sprachführer, Real-Rechner und Packlisten, auch <b>ohne Netz</b>. ' +
-      'Crew, Kino, Kart, Vorfreude, Spiele und Drinks gibt es auf der <a href="https://claude.ai/artifact/3MHzcPCtQJY7Kx5XUHDGZE" target="_blank" rel="noopener">Claude-Seite</a>.</div>' +
+      'Steckbriefe, Kino, Kart, Vorfreude, Spiele und Drinks gibt es auf der <a href="https://claude.ai/artifact/3MHzcPCtQJY7Kx5XUHDGZE" target="_blank" rel="noopener">Claude-Seite</a>.</div>' +
       '<div class="app-act">' + inst + '<button type="button" class="off-x" data-app-x aria-label="Hinweis ausblenden">×</button></div>';
   }
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; render(); });

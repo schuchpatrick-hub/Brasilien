@@ -227,6 +227,7 @@ def build_app(page):
     rel = lambda f: os.path.relpath(f, os.path.join(ROOT, 'web')).replace(os.sep, '/')
     core = ['index.html', 'manifest.webmanifest', 'brasilien-reise.pdf'] + sorted(rel(f) for f in
         glob.glob(os.path.join(ROOT, 'web', 'icons', '*.png')) +   # Module (Kino, Kart) gehören nicht zur Reise-App
+        glob.glob(os.path.join(ROOT, 'web', 'crew', '*.jpg')) +
         glob.glob(os.path.join(ROOT, 'web', 'fotos', '*.jpg')) +
         [f for f in glob.glob(os.path.join(ROOT, 'web', 'audio', '*.mp3')) if re.fullmatch(r'[0-9a-f]{10}\.mp3', os.path.basename(f))])
     h = hashlib.sha1(page.encode('utf-8'))

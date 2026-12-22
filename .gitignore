@@ -1,7 +1,14 @@
 tools/data/
 tools/__pycache__/
 web/_poster.html
-web/crew/
+# Crew-Fotos: nur die sechs Profilbilder (480 px) sind öffentlich für die Reise-App (Zustimmung aller laut Patrick, 22.12.)
+web/crew/*
+!web/crew/jonas.jpg
+!web/crew/patrick.jpg
+!web/crew/simon.jpg
+!web/crew/marco.jpg
+!web/crew/greisel.jpg
+!web/crew/dajo.jpg
 web/_t.html
 web/private/
 web/audio/pjonas*.mp3

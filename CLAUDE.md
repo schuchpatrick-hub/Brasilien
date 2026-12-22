@@ -93,7 +93,7 @@ neue Funktion) einen Eintrag vorne ergänzen.** Die Kino-Kachel nennt automatisc
 
 Steckbriefe stehen in `web/trip.json` → `crew` (ein Eintrag mit `facts`/`quote` wird als große Karte gezeigt).
 **Fotos liegen nur im Artifact** (`crew/<id>.jpg` 480×480 fürs runde Profilbild, `crew/<id>-gross.jpg` max. 1200 px für die Vergrößerung per Klick), nicht im öffentlichen Repo
-(`web/crew/` ist gitignored). Beim Neuveröffentlichen `crew/...` nicht in `files` auf `null` setzen, dann bleiben sie
+(`web/crew/` ist gitignored, **außer den sechs Profilbildern** `web/crew/<id>.jpg` der Crew: seit 22.12. auf Wunsch Patrick öffentlich im Repo für die Reise-App, alle sechs haben zugestimmt; Großansichten, `-2`-Fotos und Gastfahrer bleiben nur im Artifact). Beim Neuveröffentlichen `crew/...` nicht in `files` auf `null` setzen, dann bleiben sie
 erhalten; bei Bedarf mit `Artifact` `action: read` + `path: "crew/<id>.jpg"` zurückholen. Im PDF werden keine Fotos gezeigt. Unbeteiligte Personen im Hintergrund werden weichgezeichnet.
 Alle sechs haben der Verwendung ihres Fotos zugestimmt (laut Patrick, 30.09.).
 Steckbriefe als Karussell (`#crew-list.crew-car`, eine Person pro Ansicht, Pfeile + Mini-Fotos `.crew-nav`, Höhe passt sich der aktuellen Karte an; `crewShow(id)` dreht hin, Köpfe in der Übersicht nutzen das; darunter Chips `.ov-links`: „📋 Profil“ = Steckbrief, „⚽ Karte“, „🎬 Film“ = Spielerporträt, nur mit `port-p<id>` sichtbar). Je Steckbrief 3 Fakten sichtbar, Rest in „Alle n Fakten ▾“ (im PDF alles).
@@ -454,7 +454,7 @@ ersten Abruf gemerkt) und einmalig `web/icons/*.png` (`APP_ICON`). Veröffentlic
 Push auf den Standard-Branch `claude/brazil-trip-overview-rqdl1r` die Seite zusammen (Pages-Umgebung erlaubt nur den Standard-Branch; `main` wurde abgelehnt) (ohne `ep<n>-*.mp3`-Einzelaufnahmen, mit PDF und Kalendern) → https://schuchpatrick-hub.github.io/Brasilien/
 (Pages → Source „GitHub Actions“ ist seit 22.12. eingeschaltet; die Pages-API ist über den Proxy gesperrt). Im App-Modus: Kasten `#app-note`
 (Installieren-Knopf über `beforeinstallprompt`, iPhone-Anleitung, ausblendbar `br26.appNote`), PDF-Knopf lädt die Datei direkt, keine PDF-Hinweise vor
-Funkloch-Strecken, Crew-Fotos (nur im Artifact) werden ausgeblendet. Alles mit `db`/`room`/`user` (Drinks, Spiele, Zeitkapsel, Live-Kart, Bestenliste)
+Funkloch-Strecken. Die sechs Crew-Profilbilder liegen seit 22.12. in `web/crew/` und sind in der App zu sehen (Bordkarten „Wer“, Gesichter an der Gruppenwahl `.seg-av`, auch auf der Claude-Seite), fehlende Bilder werden ausgeblendet. Alles mit `db`/`room`/`user` (Drinks, Spiele, Zeitkapsel, Live-Kart, Bestenliste)
 geht nur auf claude.ai; die Seite zeigt dort bereits „Offline-Ansicht“. Öffentlich per Link erreichbar (wie das Repo), `noindex`.
 **Nur Reise-Infos** (Wunsch Patrick 22.12.): die App setzt `br-lite` am `<html>` (`LITE` in `page_script.html`). Per CSS ausgeblendet sind alle Kapitel/Reiter mit `data-tab` crew-tab, kino-tab, kart-tab, vorfreude-tab, spiele-tab, drinks-tab, die passenden Themen-Kacheln, „Ich bin …“, der Admin-Knopf und alles mit Klasse `lite-off` (Trenner „Crew & Spaß“, App-Kasten unter Downloads). Die Module (Kino, Kart) werden nicht vorgeladen und nicht offline gespeichert, die Suche findet nichts aus den ausgeblendeten Teilen, und der Heute-Kasten zeigt kein Türchen und keine Zeitkapsel. Die Claude-Seite bleibt vollständig.
 

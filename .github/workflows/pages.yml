@@ -25,6 +25,7 @@ jobs:
         run: |
           mkdir -p _site
           cp -r web/index.html web/sw.js web/manifest.webmanifest web/icons web/mods web/fotos _site/
+          mkdir -p _site/crew && cp web/crew/*.jpg _site/crew/
           mkdir -p _site/audio
           find web/audio -maxdepth 1 -name '*.mp3' ! -name 'ep[0-9]-*' -exec cp {} _site/audio/ \;
           cp brasilien-reise.pdf reisebild.png _site/
