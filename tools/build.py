@@ -106,15 +106,39 @@ def build_ics(trip, group, old=()):
             h = hashlib.sha1(e['summary'].encode('utf-8')).hexdigest()[:6]
             ev.append(['ev', f"{d['date']}-{h}-{group}", [*when, f"SUMMARY:{ics_escape(e['summary'])}",
                        f"DESCRIPTION:{ics_escape((e['desc'] + ' – ' if e.get('desc') else '') + 'Brasilien 26/27')}"]])
-    for s in trip['stays']:
-        if not mine(s['g']):
+    # Ein Ganztags-Termin pro Tag (Ort, Programm mit Uhrzeiten, Unterkunft mit Adresse) statt mehrtägiger
+    # Unterkunfts-Balken: die sahen im Handy-Kalender wie ein einziger Block über die ganze Reise aus.
+    drv = [s['drv'] for st in trip['mapinfo']['stops'] for s in st.get('stays', []) if s.get('drv')]
+    for d in trip['days']:
+        if not mine(d['g']):
             continue
-        ev.append(['stay', f"stay-{s['from']}-{group}", [f"DTSTART;VALUE=DATE:{s['from']}", f"DTEND;VALUE=DATE:{s['to']}",
-                   f"SUMMARY:{ics_escape('🛏 ' + s['name'])}", 'TRANSP:TRANSPARENT']])
+        place, title, stay = d['place'], d['title'], d.get('stay', '')
+        summ = '📍 ' + (title if place.lower() in title.lower() else f"{place} · {title}")
+        desc = []
+        for it in d['items']:
+            tm = it.get('time')
+            desc.append('• ' + (tm + ' ' if tm else '') + it['text'] + (' 🟡' if it.get('unsicher') and '🟡' not in it['text'] else ''))
+        loc = ''
+        if stay and stay not in ('offen', 'zu Hause') and not stay.startswith('Nachtflug'):
+            desc.append('')
+            desc.append('🛏 Schlafen: ' + stay)
+            a = next((x for x in drv if x['name'] in stay or stay.split(' (')[0].split(',')[0] in x['name']), None)
+            if a:
+                loc = ', '.join(v for v in (a['name'], a['addr'], a['area'].replace(' · ', ', '), a.get('cep')) if v)
+                desc.append('📍 ' + loc)
+        elif stay:
+            desc.append('')
+            desc.append('🛏 ' + stay)
+        desc += ['', 'Brasilien 26/27 · https://schuchpatrick-hub.github.io/Brasilien/']
+        body = [f"DTSTART;VALUE=DATE:{d['date'].replace('-', '')}", f"DTEND;VALUE=DATE:{next_day(d['date'].replace('-', ''))}",
+                f"SUMMARY:{ics_escape(summ)}", f"DESCRIPTION:{ics_escape(chr(10).join(desc))}"]
+        if loc:
+            body.append(f"LOCATION:{ics_escape(loc)}")
+        ev.append(['day', f"day-{d['date'].replace('-', '')}-{group}", body + ['TRANSP:TRANSPARENT']])
 
     def key(body, k):
         return next((l.split(':', 1)[1] for l in body if l.split(':', 1)[0].split(';', 1)[0] == k), '')
-    kind = lambda o: 'stay' if o['uid'].startswith('stay-') else 'ev'
+    kind = lambda o: 'stay' if o['uid'].startswith('stay-') else 'day' if o['uid'].startswith('day-') else 'ev'
     free = list(old)
     match = [None] * len(ev)
     tests = [lambda e, o: key(e[2], 'DTSTART')[:8] == key(o['body'], 'DTSTART')[:8] and key(e[2], 'SUMMARY') == key(o['body'], 'SUMMARY'),

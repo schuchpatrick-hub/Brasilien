@@ -10309,6 +10309,7 @@
     ]
   },
   "news": [
+    {"id": "n261222cal", "d": "2026-12-22", "tab": "downloads", "to": "downloads", "e": "📅", "t": "Kalender fürs Handy: jetzt jeder Tag einzeln mit Ort, Programm, Uhrzeiten und Adresse der Unterkunft"},
     {"id": "n261222faces", "d": "2026-12-22", "tab": "uebersicht", "to": "heute", "e": "👥", "t": "Oben an der Gruppenwahl sieht man jetzt die Gesichter, wer zu welcher Ansicht gehört. Auch in der Reise-App sind die Fotos jetzt dabei"},
     {"id": "n261222lite", "d": "2026-12-22", "tab": "downloads", "to": "downloads", "e": "🧳", "t": "Die Reise-App ohne Claude zeigt jetzt nur noch das Wichtige für die Reise: Tage, Flüge, Karte, Infos, Sprachführer, Rechner und Packlisten. Crew, Kino, Kart, Vorfreude, Spiele und Drinks gibt es weiter hier"},
     {"id": "n261222app", "d": "2026-12-22", "tab": "downloads", "to": "downloads", "e": "📱", "t": "Neu: die Reise als App, auch ohne Claude und ohne Netz (Tage, Flüge, Karte, Sprachführer, Rechner, Packlisten). Link unter Downloads, zum Weitergeben an Familie und Freunde. Außerdem steht jetzt die Flugnummer vom Rückflug drin: AZ673 Rio → Rom"},
