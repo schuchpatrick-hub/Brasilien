@@ -65,73 +65,273 @@ DESCRIPTION:LATAM Airlines\, LA 3891\, Economy\, Direktflug\, 3 h 55 min. G
  cksack\, 45 × 35 × 20 cm) plus 1 Koffer bis 23 kg. – Brasilien 26/27
 END:VEVENT
 BEGIN:VEVENT
-UID:stay-20270106-b@brasilien-26-27
-DTSTAMP:20260930T120000Z
-LAST-MODIFIED:20260930T120000Z
+UID:day-20270105-b@brasilien-26-27
+DTSTAMP:20261222T105440Z
+LAST-MODIFIED:20261222T105440Z
 SEQUENCE:0
-DTSTART;VALUE=DATE:20270106
-DTEND;VALUE=DATE:20270109
-SUMMARY:🛏 TuCasa Flats\, Foz do Iguaçu
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:📍 München · Abflug nach Rio
+DESCRIPTION:• München → Frankfurt → Rio-Galeão (GIG)\, Abflugzeit s
+ teht nicht im Chat 🟡\n\n🛏 Nachtflug\n\nBrasilien 26/27 · https://sc
+ huchpatrick-hub.github.io/Brasilien/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:stay-20270109-b@brasilien-26-27
-DTSTAMP:20260930T120000Z
-LAST-MODIFIED:20260930T120000Z
+UID:day-20270106-b@brasilien-26-27
+DTSTAMP:20261222T105440Z
+LAST-MODIFIED:20261222T105440Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:📍 Foz do Iguaçu · Alle zusammen\, auf zu den Wasserfällen
+DESCRIPTION:• 06:10 Daijo & Greisel landen in Rio-Galeão (GIG)\n• ca. 
+ 10:30 Gringos: Check-out Tabas (bis 11:00)\, mit Uber zum Flughafen Galeã
+ o (GIG)\, ca. 30–45 min. Daijo & Greisel warten dort\n• 12:55 Flug GOL
+  G3 1894 Rio-Galeão (GIG) → Foz do Iguaçu (IGU)\, alle sechs zusammen\
+ , an 15:15\n• Mit Uber zu den TuCasa Flats (Centro\, ca. 20 min)\, Check
+ -in ab 14:00\n\n🛏 Schlafen: TuCasa Flats\, Foz do Iguaçu\n📍 TuCasa 
+ Flats\, Rua Belarmino de Mendonça\, 1338\, Centro\, Foz do Iguaçu – PR
+ \n\nBrasilien 26/27 · https://schuchpatrick-hub.github.io/Brasilien/
+LOCATION:TuCasa Flats\, Rua Belarmino de Mendonça\, 1338\, Centro\, Foz do
+  Iguaçu – PR
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:day-20270107-b@brasilien-26-27
+DTSTAMP:20261222T105440Z
+LAST-MODIFIED:20261222T105440Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:📍 Foz do Iguaçu · Iguaçu-Fälle
+DESCRIPTION:• Idee: argentinische Seite (Garganta del Diablo\, Speedboot 
+ unter die Fälle)\, abends Steak in Puerto Iguazú. Reisepass mitnehmen! M
+ ehr Ideen in den Iguaçu-Tipps\n\n🛏 Schlafen: TuCasa Flats\, Foz do Igu
+ açu\n📍 TuCasa Flats\, Rua Belarmino de Mendonça\, 1338\, Centro\, Foz
+  do Iguaçu – PR\n\nBrasilien 26/27 · https://schuchpatrick-hub.github.
+ io/Brasilien/
+LOCATION:TuCasa Flats\, Rua Belarmino de Mendonça\, 1338\, Centro\, Foz do
+  Iguaçu – PR
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:day-20270108-b@brasilien-26-27
+DTSTAMP:20261222T105440Z
+LAST-MODIFIED:20261222T105440Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:📍 Foz do Iguaçu · Iguaçu-Fälle
+DESCRIPTION:• Idee: brasilianische Seite mit Panoramablick\, Parque das A
+ ves\, abends Churrascaria. Mehr Ideen in den Iguaçu-Tipps\n\n🛏 Schlafe
+ n: TuCasa Flats\, Foz do Iguaçu\n📍 TuCasa Flats\, Rua Belarmino de Men
+ donça\, 1338\, Centro\, Foz do Iguaçu – PR\n\nBrasilien 26/27 · https
+ ://schuchpatrick-hub.github.io/Brasilien/
+LOCATION:TuCasa Flats\, Rua Belarmino de Mendonça\, 1338\, Centro\, Foz do
+  Iguaçu – PR
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:day-20270109-b@brasilien-26-27
+DTSTAMP:20261222T105440Z
+LAST-MODIFIED:20261222T105440Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
-SUMMARY:🛏 Casa 307\, Manaus
+SUMMARY:📍 Manaus · Flug in den Amazonas
+DESCRIPTION:• ca. 08:30 Check-out TuCasa Flats\, mit Uber zum Flughafen F
+ oz do Iguaçu (IGU)\, ca. 20 min\n• 10:20 Flug Azul AD2407 + AD4056 Foz 
+ do Iguaçu (IGU) → Manaus (MAO)\, 1 Umstieg\, an 16:00 Ortszeit Manaus\n
+ • Mit Uber in die Casa 307 (Centro\, ca. 30 min)\, 1 Nacht\n\n🛏 Schla
+ fen: Casa 307\n📍 Casa 307\, Rua 10 de Julho\, 307\, Centro\, Manaus –
+  AM\, 69010-060\n\nBrasilien 26/27 · https://schuchpatrick-hub.github.io/
+ Brasilien/
+LOCATION:Casa 307\, Rua 10 de Julho\, 307\, Centro\, Manaus – AM\, 69010-
+ 060
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:stay-20270110-b@brasilien-26-27
-DTSTAMP:20260930T120000Z
-LAST-MODIFIED:20260930T120000Z
+UID:day-20270110-b@brasilien-26-27
+DTSTAMP:20261222T105440Z
+LAST-MODIFIED:20261222T105440Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270110
-DTEND;VALUE=DATE:20270113
-SUMMARY:🛏 Juma Kabanas (Amazonas-Lodge)
+DTEND;VALUE=DATE:20270111
+SUMMARY:📍 Juma Lodge · Ab in den Dschungel
+DESCRIPTION:• Abholung am Hotel durch die Lodge (Uhrzeit bei der Lodge er
+ fragen)\n• Einpacken: lange Hosen & Shorts\, Langarm- & T-Shirts\, Tages
+ rucksack\, Sonnenbrille\, Mückenschutz\, Regenjacke\, Cap/Hut\, geschloss
+ ene Schuhe\, Taschenlampe\, Fernglas\, Badesachen\, Kamera\, Ersatzakkus &
+  Ladegerät (Packliste der Lodge)\n\n🛏 Schlafen: Juma Kabanas\n\nBrasil
+ ien 26/27 · https://schuchpatrick-hub.github.io/Brasilien/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:stay-20270113-b@brasilien-26-27
-DTSTAMP:20261103T191420Z
-LAST-MODIFIED:20261103T191420Z
+UID:day-20270111-b@brasilien-26-27
+DTSTAMP:20261222T105440Z
+LAST-MODIFIED:20261222T105440Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:📍 Juma Lodge · Dschungel
+DESCRIPTION:• Bootstouren\, rosa Flussdelfine\, Kaimansafari\n\n🛏 Schl
+ afen: Juma Kabanas\n\nBrasilien 26/27 · https://schuchpatrick-hub.github.
+ io/Brasilien/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:day-20270112-b@brasilien-26-27
+DTSTAMP:20261222T105440Z
+LAST-MODIFIED:20261222T105440Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:📍 Juma Lodge · Dschungel
+DESCRIPTION:• Regenwald-Wanderung\, „Meeting of the Waters“\n\n🛏 S
+ chlafen: Juma Kabanas\n\nBrasilien 26/27 · https://schuchpatrick-hub.gith
+ ub.io/Brasilien/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:day-20270113-b@brasilien-26-27
+DTSTAMP:20261222T105440Z
+LAST-MODIFIED:20261222T105440Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
-SUMMARY:🛏 Casa 307\, Manaus (Zimmer bis zum Nachtflug)
+SUMMARY:📍 Zurück nach Manaus
+DESCRIPTION:• 08:00 Abfahrt von der Lodge\, Ankunft Manaus ca. 11:00\n•
+  ab 14:00 Check-in Casa 307 (13.–14.01.\, gebucht von Jonas): Gepäck ab
+ stellen\, duschen\, ausruhen vor dem Nachtflug. Ob das Gepäck schon vor 1
+ 4:00 dort bleiben kann\, vorher fragen 🟡\n• Abends mit Uber zum Flugh
+ afen Manaus (MAO\, ca. 30 min)\, spätestens ca. 23:30 dort sein\n\n🛏 S
+ chlafen: Casa 307 (Zimmer bis zum Nachtflug)\n📍 Casa 307\, Rua 10 de Ju
+ lho\, 307\, Centro\, Manaus – AM\, 69010-060\n\nBrasilien 26/27 · https
+ ://schuchpatrick-hub.github.io/Brasilien/
+LOCATION:Casa 307\, Rua 10 de Julho\, 307\, Centro\, Manaus – AM\, 69010-
+ 060
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:stay-20270114-b@brasilien-26-27
-DTSTAMP:20260930T120000Z
-LAST-MODIFIED:20260930T120000Z
+UID:day-20270114-b@brasilien-26-27
+DTSTAMP:20261222T105440Z
+LAST-MODIFIED:20261222T105440Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:📍 Paraty · Nachtflug und Küste
+DESCRIPTION:• 01:45 Flug LATAM LA 3891 Manaus (MAO) → Rio-Galeão (GIG)
+ \, an 06:40 Ortszeit Rio. Nur Rucksack + Koffer\, kein Handgepäck-Trolley
+ \n• Mit Uber von Rio nach Paraty\, ca. 4 h\n• Abends: Nachtleben in de
+ r autofreien Altstadt\, Live-Musik\; Gabriela Cravo e Canela probieren\n\n
+ 🛏 Schlafen: Geko Pousada Paraty\n📍 Geko Pousada Paraty\, Av. Orlando
+  Carpinelli\, 111\, Pontal\, Paraty – RJ\, 23970-000\n\nBrasilien 26/27 
+ · https://schuchpatrick-hub.github.io/Brasilien/
+LOCATION:Geko Pousada Paraty\, Av. Orlando Carpinelli\, 111\, Pontal\, Para
+ ty – RJ\, 23970-000
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:day-20270115-b@brasilien-26-27
+DTSTAMP:20261222T105440Z
+LAST-MODIFIED:20261222T105440Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
-SUMMARY:🛏 Geko Pousada Paraty
+SUMMARY:📍 Paraty: Boot\, Inseln\, Schnorcheln
+DESCRIPTION:• Bootstour mit Taxiboot oder Privatboot zu Inseln und Schnor
+ chelspots (meist Drinks und Musik an Bord)\n• Alternativ: natürliche St
+ einrutsche oder Ausflug nach Trindade (Surfer- und Fischerdorf)\n• Abend
+ s: Live-Musik in der Altstadt\n\n🛏 Schlafen: Geko Pousada Paraty\n📍 
+ Geko Pousada Paraty\, Av. Orlando Carpinelli\, 111\, Pontal\, Paraty – R
+ J\, 23970-000\n\nBrasilien 26/27 · https://schuchpatrick-hub.github.io/Br
+ asilien/
+LOCATION:Geko Pousada Paraty\, Av. Orlando Carpinelli\, 111\, Pontal\, Para
+ ty – RJ\, 23970-000
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:stay-20270116-b@brasilien-26-27
-DTSTAMP:20261103T204204Z
-LAST-MODIFIED:20261103T204204Z
-SEQUENCE:1
+UID:day-20270116-b@brasilien-26-27
+DTSTAMP:20261222T105440Z
+LAST-MODIFIED:20261222T105440Z
+SEQUENCE:0
 DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270120
-SUMMARY:🛏 Lonier Nature Inn\, Vila do Abraão (Ilha Grande)
+DTEND;VALUE=DATE:20270117
+SUMMARY:📍 Ilha Grande · Auf die Insel
+DESCRIPTION:• Uber zum Bootsanleger\, dann Boot nach Vila do Abraão (vor
+ aussichtlich) 🟡\n• Check-in Lonier Nature Inn in Vila do Abraão (3 Z
+ immer für alle sechs\, gebucht von Jonas)\n• Abends: Footvolley am Stra
+ nd von Abraão\n\n🛏 Schlafen: Lonier Nature Inn\, Vila do Abraão\n\nBr
+ asilien 26/27 · https://schuchpatrick-hub.github.io/Brasilien/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:stay-20270120-b@brasilien-26-27
-DTSTAMP:20261103T204204Z
-LAST-MODIFIED:20261103T204204Z
+UID:day-20270117-b@brasilien-26-27
+DTSTAMP:20261222T105440Z
+LAST-MODIFIED:20261222T105440Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:📍 Ilha Grande · Inselzeit
+DESCRIPTION:• Idee: Traumstrand Lopes Mendes\, mit Bootstaxi oder zu Fuß
+ \n\n🛏 Schlafen: Lonier Nature Inn\, Vila do Abraão\n\nBrasilien 26/27 
+ · https://schuchpatrick-hub.github.io/Brasilien/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:day-20270118-b@brasilien-26-27
+DTSTAMP:20261222T105440Z
+LAST-MODIFIED:20261222T105440Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:📍 Ilha Grande · Inselzeit
+DESCRIPTION:• Idee: Wanderung zur Cachoeira da Feiticeira oder Bootstour\
+ n• Abends: Restaurant Lua e Mar (Fisch\, Moqueca)\n\n🛏 Schlafen: Loni
+ er Nature Inn\, Vila do Abraão\n\nBrasilien 26/27 · https://schuchpatric
+ k-hub.github.io/Brasilien/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:day-20270119-b@brasilien-26-27
+DTSTAMP:20261222T105440Z
+LAST-MODIFIED:20261222T105440Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:📍 Ilha Grande · Inselzeit
+DESCRIPTION:• Idee: Wanderung zum Strand von Palmas\n• Abends: Party im
+  Aquario Hostel Bar & Night Club\n\n🛏 Schlafen: Lonier Nature Inn\, Vil
+ a do Abraão\n\nBrasilien 26/27 · https://schuchpatrick-hub.github.io/Bra
+ silien/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:day-20270120-b@brasilien-26-27
+DTSTAMP:20261222T105440Z
+LAST-MODIFIED:20261222T105440Z
 SEQUENCE:0
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
-SUMMARY:🛏 Ilha Grande\, Vila do Abraão (Nacht 20.–21.01. noch offen)
+SUMMARY:📍 Ilha Grande · Noch ein Inseltag
+DESCRIPTION:• Die Gringos plus 1 Cevapi reisen ab. Die Buchung im Lonier 
+ Nature Inn endet am 20.01.\, für die Nacht auf den 21.01. fehlt noch eine
+  Unterkunft 🟡\n\n🛏 Schlafen: Ilha Grande\, Nacht 20.–21.01. noch o
+ ffen\n\nBrasilien 26/27 · https://schuchpatrick-hub.github.io/Brasilien/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:day-20270121-b@brasilien-26-27
+DTSTAMP:20261222T105440Z
+LAST-MODIFIED:20261222T105440Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:📍 Rio de Janeiro · Weiter nach Rio
+DESCRIPTION:• Boot aufs Festland\, mit Uber nach Rio\n• Rio-Verlängeru
+ ng\, danach Rückflug über São Paulo nach München 🟡\n\n🛏 offen\n\
+ nBrasilien 26/27 · https://schuchpatrick-hub.github.io/Brasilien/
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR
