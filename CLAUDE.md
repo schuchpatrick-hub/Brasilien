@@ -451,8 +451,8 @@ Wunsch Patrick: auch Leute ohne Claude (Familie, Freunde) sollen die Seite wie e
 `web/index.html` (= öffentliche Seite mit `window.BR_APP = true`, Manifest, Service Worker), `web/manifest.webmanifest`, `web/sw.js` (Version = Prüfsumme;
 Grundausstattung vorgeladen: Seite, Module, Fotos, PDF, Sprachführer-MP3 mit Hash-Namen; Seite erst aus dem Netz, sonst Speicher; alles andere wird beim
 ersten Abruf gemerkt) und einmalig `web/icons/*.png` (`APP_ICON`). Veröffentlicht wird über GitHub Pages: `.github/workflows/pages.yml` stellt bei jedem
-Push auf `main` die Seite zusammen (ohne `ep<n>-*.mp3`-Einzelaufnahmen, mit PDF und Kalendern) → https://schuchpatrick-hub.github.io/Brasilien/
-(einmalig in den Repo-Einstellungen Pages → Source „GitHub Actions“ einschalten; die Pages-API ist über den Proxy gesperrt). Im App-Modus: Kasten `#app-note`
+Push auf den Standard-Branch `claude/brazil-trip-overview-rqdl1r` die Seite zusammen (Pages-Umgebung erlaubt nur den Standard-Branch; `main` wurde abgelehnt) (ohne `ep<n>-*.mp3`-Einzelaufnahmen, mit PDF und Kalendern) → https://schuchpatrick-hub.github.io/Brasilien/
+(Pages → Source „GitHub Actions“ ist seit 22.12. eingeschaltet; die Pages-API ist über den Proxy gesperrt). Im App-Modus: Kasten `#app-note`
 (Installieren-Knopf über `beforeinstallprompt`, iPhone-Anleitung, ausblendbar `br26.appNote`), PDF-Knopf lädt die Datei direkt, keine PDF-Hinweise vor
 Funkloch-Strecken, Crew-Fotos (nur im Artifact) werden ausgeblendet. Alles mit `db`/`room`/`user` (Drinks, Spiele, Zeitkapsel, Live-Kart, Bestenliste)
 geht nur auf claude.ai; die Seite zeigt dort bereits „Offline-Ansicht“. Öffentlich per Link erreichbar (wie das Repo), `noindex`.
