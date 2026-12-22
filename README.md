@@ -1,10 +1,11 @@
 # Brasilien 2026/27: Reiseübersicht
 
-**27.12.2026 – 20./21.01.2027** · Stand: 03.11.2026
+**27.12.2026 – 20./21.01.2027** · Stand: 22.12.2026
 
 ![Reisebild: Route durch Brasilien](reisebild.png)
 
 **Webseite mit Heute-Ansicht, Karte, Drinks-Counter, Vorfreude-Kalender und Zeitkapsel:** https://claude.ai/artifact/3MHzcPCtQJY7Kx5XUHDGZE ·
+**Reise-App ohne Claude (installierbar, offline):** https://schuchpatrick-hub.github.io/Brasilien/ ·
 **Offline:** [PDF](brasilien-reise.pdf) · **Kalender fürs Handy:** [Gringos plus 1 Cevapi](kalender/gringos-plus-1-cevapi.ics) · [Daijo & Greisel](kalender/daijo-greisel.ics) (am besten abonnieren, dann kommen Änderungen von selbst: Webseite, Reiter „Downloads“)
 (auf GitHub „Download raw file“, dann öffnen)
 
@@ -58,7 +59,7 @@ Ab dem **06.01.** reisen alle sechs zusammen, bis sich die Gruppen auf der Ilha 
 | 15.01. | Paraty: Bootstour zu Inseln und Schnorchelspots; alternativ Steinrutsche oder Trindade. Abends Live-Musik in der Altstadt |
 | **Sa 16.01.** | Nach Ilha Grande (Vila do Abraão): voraussichtlich **Uber zum Bootsanleger, dann Boot** 🟡. Check-in **Lonier Nature Inn** |
 | 17.–19.01. | Lopes Mendes, Cachoeira da Feiticeira, Palmas, Bootstouren, Footvolley (Details unten) |
-| **Mi 20.01.** | Gringos plus 1 Cevapi: früh mit dem Boot aufs Festland, mit **Uber** zum Flughafen **Rio-Galeão (GIG)** (ca. 2,5–3 h), **15:35 Abflug GIG → Rom** (ITA Airways, Nachtflug) |
+| **Mi 20.01.** | Gringos plus 1 Cevapi: früh mit dem Boot aufs Festland, mit **Uber** zum Flughafen **Rio-Galeão (GIG)** (ca. 2,5–3 h), **15:35 Abflug GIG → Rom** (ITA Airways **AZ673**, Nachtflug) |
 | **Do 21.01.** | Gringos plus 1 Cevapi: **08:35 Rom → München** (AZ432), **Landung 10:10 in München**. Daijo & Greisel: weiter nach Rio (evtl. noch São Paulo), später Rückflug über São Paulo nach München |
 
 ---
@@ -70,7 +71,7 @@ Ab dem **06.01.** reisen alle sechs zusammen, bis sich die Gruppen auf der Ilha 
 | Wer | Strecke | Datum | Details | Preis p. P. | Status |
 |---|---|---|---|---|---|
 | Jonas, Patrick, Simon, Marco | MUC → Rom → São Paulo GRU | 27.12.26 | ITA Airways, alle vier auf denselben Flügen: **AZ433 MUC 19:00 → Rom**, **AZ674 Rom 21:50 → GRU 28.12. 06:25**; keine Sitzplätze reserviert (beim Check-in versuchen) | 1.120 € | ✅ gebucht am 19.08. |
-| Jonas, Patrick, Simon, Marco | Rio GIG → Rom → MUC | 20.01.27 | ITA Airways: **GIG 15:35 → Rom** (Flugnummer ❓), **AZ432 Rom 21.01. 08:35 → MUC 10:10** | inkl. | ✅ |
+| Jonas, Patrick, Simon, Marco | Rio GIG → Rom → MUC | 20.01.27 | ITA Airways: **AZ673 GIG 15:35 → Rom** (an ca. 07:00 🟡), **AZ432 Rom 21.01. 08:35 → MUC 10:10** | inkl. | ✅ |
 | Daijo & Greisel | MUC → Frankfurt → Rio GIG | an 06.01.27, 06:10 | | 1.300 € | ✅ |
 | Daijo & Greisel | Rio → São Paulo (Umstieg) → MUC | nach dem 21.01. | Datum im Chat nicht genannt | inkl. | ✅ |
 

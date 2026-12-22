@@ -160,6 +160,81 @@ def build_ics(trip, group, old=()):
     return '\r\n'.join(fold(l) for l in lines) + '\r\n'
 
 
+# ---------- App-Version ohne Claude (GitHub Pages, installierbar, offline) ----------
+
+APP_HEAD = """<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f7a4d"><meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Brasilien">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>window.BR_APP = true; if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+</head><body>
+"""
+
+SW = r"""// Service Worker der Reise-App (von tools/build.py erzeugt)
+const V = '%%V%%', CORE = %%CORE%%;
+self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('fetch', e => {
+  const r = e.request, u = new URL(r.url);
+  if (r.method !== 'GET' || u.origin !== location.origin) return;
+  // Seite: erst Netz (neuer Stand), ohne Netz der gespeicherte Stand
+  if (r.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('index.html')) {
+    e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(V).then(x => x.put('index.html', c)); return res; }).catch(() => caches.match('index.html')));
+    return;
+  }
+  // Rest: aus dem Speicher, sonst laden und merken (Filme, Kart-Ton usw. erst beim ersten Abspielen)
+  e.respondWith(caches.match(r, {ignoreSearch: true}).then(hit => hit || fetch(r).then(res => {
+    if (res.ok && res.status === 200) { const c = res.clone(); caches.open(V).then(x => x.put(r, c)); }
+    return res;
+  })));
+});
+"""
+
+APP_ICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#1f7a4d"/>
+<path d="M256 70 L452 256 L256 442 L60 256 Z" fill="#f5c518"/><circle cx="256" cy="256" r="112" fill="#1c3f94"/>
+<path d="M150 236 Q256 196 362 252" stroke="#fff" stroke-width="16" fill="none"/>
+<text x="256" y="322" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="64" fill="#fff" text-anchor="middle">26/27</text></svg>"""
+
+
+def build_app(page):
+    """web/index.html + manifest + sw.js + icons: dieselbe Seite wie das Artifact, aber ohne Claude nutzbar
+    (GitHub Pages, .github/workflows/pages.yml). Drinks, Spiele usw. brauchen claude.ai und bleiben dort."""
+    import hashlib, glob
+    write(APP_HEAD + page + '\n</body></html>\n', 'web', 'index.html')
+    man = {'name': 'Brasilien 26/27', 'short_name': 'Brasilien', 'lang': 'de', 'start_url': './', 'scope': './',
+           'display': 'standalone', 'background_color': '#f3f6f1', 'theme_color': '#1f7a4d',
+           'description': 'Reise-App der Gringos: Tage, Flüge, Karte, Sprachführer, Real-Rechner, offline nutzbar',
+           'icons': [{'src': 'icons/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
+                     {'src': 'icons/icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
+                     {'src': 'icons/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}
+    write(json.dumps(man, ensure_ascii=False, indent=1) + '\n', 'web', 'manifest.webmanifest')
+    icons = os.path.join(ROOT, 'web', 'icons')
+    sp = browser()
+    if sp and not os.path.exists(os.path.join(icons, 'icon-512.png')):
+        os.makedirs(icons, exist_ok=True)
+        with sp() as p:
+            b = launch(p)
+            for name, px in (('icon-192.png', 192), ('icon-512.png', 512), ('apple-touch-icon.png', 180)):
+                pg = b.new_page(viewport={'width': px, 'height': px})
+                pg.set_content('<style>html,body{margin:0}svg{display:block;width:100vw;height:100vh}</style>' + APP_ICON)
+                pg.screenshot(path=os.path.join(icons, name)); pg.close()
+            b.close()
+    # Grundausstattung für offline: Seite, Module, Fotos, PDF, Sprachführer-Ton (kurze MP3 mit Hash-Namen)
+    rel = lambda f: os.path.relpath(f, os.path.join(ROOT, 'web')).replace(os.sep, '/')
+    core = ['index.html', 'manifest.webmanifest', 'brasilien-reise.pdf'] + sorted(rel(f) for f in
+        glob.glob(os.path.join(ROOT, 'web', 'icons', '*.png')) + glob.glob(os.path.join(ROOT, 'web', 'mods', '*.js')) +
+        glob.glob(os.path.join(ROOT, 'web', 'fotos', '*.jpg')) +
+        [f for f in glob.glob(os.path.join(ROOT, 'web', 'audio', '*.mp3')) if re.fullmatch(r'[0-9a-f]{10}\.mp3', os.path.basename(f))])
+    h = hashlib.sha1(page.encode('utf-8'))
+    for f in core[3:]:
+        h.update(open(os.path.join(ROOT, 'web', f), 'rb').read())
+    write(SW.replace('%%V%%', 'br26-' + h.hexdigest()[:10]).replace('%%CORE%%', json.dumps(core)), 'web', 'sw.js')
+
+
 # ---------- Rendering mit Chromium ----------
 
 def browser():
@@ -260,6 +335,8 @@ def main():
     if private:   # vollständige Fassung mit den privaten Porträts: diese Datei veröffentlichen
         full = json.loads(json.dumps(trip)); full['series'].update(private)
         write(read('web', 'page_head.html') + body.replace('%%MAP%%', inline) + '\n' + script_of(full, ['web', 'private']), 'web', 'private', 'brasilien-reise.html')
+
+    build_app(page)
 
     for g, fn in (('a', 'gringos-plus-1-cevapi.ics'), ('b', 'daijo-greisel.ics')):
         ics = build_ics(trip, g, ics_old(os.path.join(ROOT, 'kalender', fn)))

@@ -101,15 +101,15 @@ DESCRIPTION:LATAM Airlines\, LA 3891\, Economy\, Direktflug\, 3 h 55 min. G
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-20-1-a@brasilien-26-27
-DTSTAMP:20260930T120000Z
-LAST-MODIFIED:20260930T120000Z
-SEQUENCE:0
+DTSTAMP:20261222T074742Z
+LAST-MODIFIED:20261222T074742Z
+SEQUENCE:1
 DTSTART:20270120T183500Z
 DTEND:20270121T060000Z
-SUMMARY:✈ Rio (GIG) → Rom
-DESCRIPTION:ITA Airways\, Abflug 15:35 in Rio-Galeão. Flugnummer und Ankun
- ftszeit in Rom stehen nicht im Screenshot\, Ankunft geschätzt. – Brasil
- ien 26/27
+SUMMARY:✈ AZ673 Rio (GIG) → Rom
+DESCRIPTION:ITA Airways AZ673\, Abflug 15:35 in Rio-Galeão. Ankunft in Rom
+  am 21.01. geschätzt (ca. 07:00)\, Anschluss AZ432 um 08:35. – Brasilie
+ n 26/27
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-01-21-0-a@brasilien-26-27

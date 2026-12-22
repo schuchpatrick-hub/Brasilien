@@ -478,12 +478,12 @@
         },
         {
           "time": "15:35",
-          "text": "Abflug Rio-Galeão → Rom-Fiumicino (ITA Airways)",
+          "text": "Abflug Rio-Galeão → Rom-Fiumicino (ITA Airways AZ673), Nachtflug",
           "ics": {
-            "summary": "✈ Rio (GIG) → Rom",
+            "summary": "✈ AZ673 Rio (GIG) → Rom",
             "start": "20270120T183500Z",
             "end": "20270121T060000Z",
-            "desc": "ITA Airways, Abflug 15:35 in Rio-Galeão. Flugnummer und Ankunftszeit in Rom stehen nicht im Screenshot, Ankunft geschätzt."
+            "desc": "ITA Airways AZ673, Abflug 15:35 in Rio-Galeão. Ankunft in Rom am 21.01. geschätzt (ca. 07:00), Anschluss AZ432 um 08:35."
           }
         }
       ]
@@ -1909,12 +1909,12 @@
       "fromCity": "Rio (Galeão)",
       "toCity": "München",
       "time": "15:35 → 10:10 (+1)",
-      "dur": "Nachtflug nach Rom, ab 21.01. 08:35 AZ432 nach München",
+      "dur": "AZ673 Nachtflug nach Rom, ab 21.01. 08:35 AZ432 nach München",
       "price": "inkl.",
       "status": "booked",
       "statusText": "gebucht",
       "warn": "Abflug ab Rio-Galeão, nicht São Paulo! Von Ilha Grande: Boot plus ca. 2,5–3 h Uber, also früh am Morgen los.",
-      "note": "ITA Airways. Flugnummer Rio → Rom fehlt noch im Screenshot."
+      "note": "ITA Airways AZ673 (GIG 15:35 → Rom, Ankunft ca. 07:00 🟡) und AZ432 (Rom 08:35 → München 10:10)."
     },
     {
       "date": "2027-01-21",
@@ -10309,6 +10309,7 @@
     ]
   },
   "news": [
+    {"id": "n261222app", "d": "2026-12-22", "tab": "downloads", "to": "downloads", "e": "📱", "t": "Neu: die Reise als App, auch ohne Claude und ohne Netz (Tage, Flüge, Karte, Sprachführer, Rechner, Packlisten). Link unter Downloads, zum Weitergeben an Familie und Freunde. Außerdem steht jetzt die Flugnummer vom Rückflug drin: AZ673 Rio → Rom"},
     {"id": "n261103ilg", "d": "2026-11-03", "tab": "uebersicht", "to": "stationen", "e": "🏝️", "t": "Ilha Grande gebucht: Lonier Nature Inn in Vila do Abraão, 16.–20.01., 3 Zimmer für alle sechs (162,50 € p. P., gebucht von Jonas). Damit stehen alle Flüge und Unterkünfte, nur Daijo & Greisel brauchen noch etwas für die Nacht auf den 21.01."},
     {"id": "n261103mao", "d": "2026-11-03", "tab": "reise", "to": "fluege", "e": "🎉", "t": "Alle Flüge gebucht! Nachtflug Manaus → Rio am 14.01.: LATAM LA 3891, 01:45 → 06:40 (200,83 € p. P., gebucht von Greisel). Achtung Gepäck: kein Handgepäck-Trolley inklusive, nur ein Rucksack (45 × 35 × 20 cm) plus Koffer bis 23 kg"},
     {"id": "n261103gig", "d": "2026-11-03", "tab": "reise", "to": "fluege", "e": "✈️", "t": "Flug Rio → Foz do Iguaçu gebucht: Mi 06.01., GOL G3 1894, 12:55 → 15:15, direkt, mit Koffer bis 23 kg (325,83 € p. P., gebucht von Greisel). Damit haben Daijo & Greisel nach der Landung knapp 7 Stunden Puffer"},
