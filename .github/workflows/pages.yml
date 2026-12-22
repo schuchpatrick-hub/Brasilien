@@ -3,7 +3,8 @@
 name: Reise-App veröffentlichen
 on:
   push:
-    branches: [main]
+    # Pages darf nur vom Standard-Branch veröffentlichen (Umgebungsschutz „github-pages“), der ist hier noch der Arbeits-Branch (identisch mit main)
+    branches: [claude/brazil-trip-overview-rqdl1r]
   workflow_dispatch:
 permissions:
   contents: read
