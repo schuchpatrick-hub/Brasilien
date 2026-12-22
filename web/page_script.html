@@ -560,10 +560,11 @@ document.getElementById('gcal').innerHTML = TRIP.days.flatMap(d => d.items.filte
       return false;
     }
   }
-  if (!dl) btn.hidden = true; else btn.addEventListener('click', () => save(btn));
+  if (!dl && window.BR_APP) btn.addEventListener('click', () => { const a = document.createElement('a'); a.href = 'brasilien-reise.pdf'; a.download = 'Brasilien-26-27.pdf'; document.body.appendChild(a); a.click(); a.remove(); });   // App-Version (ohne Claude): PDF direkt
+  else if (!dl) btn.hidden = true; else btn.addEventListener('click', () => save(btn));
   // Hinweis im Kopf vor Strecken ohne (gutes) Netz, sonst nur wenn das Handy offline ist
   if (PRINT) return;
-  const W = [['2026-12-20', '2026-12-27', '✈️ Vor dem Abflug: die Reise-Mappe (PDF mit Tagen, Flügen, Fahrer-Karten und Sprachführer) aufs Handy laden. Die Webseite braucht Netz.'],
+  const W = window.BR_APP ? [] : [['2026-12-20', '2026-12-27', '✈️ Vor dem Abflug: die Reise-Mappe (PDF mit Tagen, Flügen, Fahrer-Karten und Sprachführer) aufs Handy laden. Die Webseite braucht Netz.'],
     ['2027-01-08', '2027-01-10', '🌴 Ab 10.01. im Dschungel gibt es kaum Netz: jetzt die Reise-Mappe (PDF) aufs Handy laden.'],
     ['2027-01-14', '2027-01-16', '⛵ Auf Ilha Grande ist das Netz wackelig: Reise-Mappe (PDF) aufs Handy laden.']];
   const box = document.getElementById('heute'); if (!box) return;
@@ -581,6 +582,33 @@ document.getElementById('gcal').innerHTML = TRIP.days.flatMap(d => d.items.filte
     const b = e.target.closest('[data-off-pdf]'); if (b && await save(b)) { b.textContent = '✓ Gespeichert'; b.disabled = true; }
   });
   addEventListener('online', show); addEventListener('offline', show); show();
+})();
+
+/* ---------- App-Version (ohne Claude, GitHub Pages): Hinweis, Installieren, fehlende Crew-Fotos ---------- */
+(function () {
+  if (!window.BR_APP || PRINT) return;
+  // Crew-Fotos gibt es nur auf der Claude-Seite: kaputte Bilder ausblenden
+  document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && /\/crew\//.test(t.src)) t.style.visibility = 'hidden'; }, true);
+  let deferred = null, hide = false; try { hide = localStorage.getItem('br26.appNote') === '1'; } catch (e) {}
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const box = document.createElement('div'); box.className = 'app-note'; box.id = 'app-note';
+  function render() {
+    if (hide) { box.remove(); return; }
+    const inst = standalone ? '' : deferred ? '<button type="button" class="btn" data-app-inst>📲 Als App installieren</button>' :
+      '<span class="app-how">' + (ios ? 'Installieren: in Safari unten auf <b>Teilen</b> ⬆️, dann <b>„Zum Home-Bildschirm“</b>.' : 'Installieren: im Browser-Menü ⋮ <b>„App installieren“</b> bzw. <b>„Zum Startbildschirm hinzufügen“</b>.') + '</span>';
+    box.innerHTML = '<div><b>📱 Reise-App</b> · Tage, Flüge, Karte, Sprachführer, Real-Rechner, Packlisten und Kalender gehen auch <b>ohne Netz</b>. ' +
+      'Drinks, Spiele, Zeitkapsel, Live-Kart und Crew-Fotos gibt es nur auf der <a href="https://claude.ai/artifact/3MHzcPCtQJY7Kx5XUHDGZE" target="_blank" rel="noopener">Claude-Seite</a>.</div>' +
+      '<div class="app-act">' + inst + '<button type="button" class="off-x" data-app-x aria-label="Hinweis ausblenden">×</button></div>';
+  }
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; render(); });
+  addEventListener('appinstalled', () => { deferred = null; hide = true; render(); });
+  box.addEventListener('click', async e => {
+    if (e.target.closest('[data-app-x]')) { hide = true; try { localStorage.setItem('br26.appNote', '1'); } catch (x) {} render(); }
+    if (e.target.closest('[data-app-inst]') && deferred) { deferred.prompt(); try { await deferred.userChoice; } catch (x) {} deferred = null; render(); }
+  });
+  const h = document.getElementById('heute'); if (!h || hide) return;
+  render(); h.parentNode.insertBefore(box, h);
 })();
 
 /* ---------- Sprachfuehrer mit Sprachausgabe ---------- */

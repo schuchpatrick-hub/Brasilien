@@ -19,9 +19,9 @@ Reiseübersicht, die bei neuen Infos (Buchungen, Chat-Exporte, Screenshots) aktu
 | `web/fotos/` | Eigene Fotos (von Patrick): `copacabana.jpg` = Kopfbild, sonst `<szene>.jpg` (guaruja, rio, iguacu, manaus, juma, paraty, ilha; Ausschnitt in `build.py` → `PHOTO_POS`; max. 1600 px breit), `build.py` legt sie automatisch über die Zeichnung (Station, Trenner, Heute-Kasten); fehlt das Foto, bleibt die Zeichnung. Beim Veröffentlichen in `files` mitgeben (`fotos/<name>.jpg`) |
 | `tools/gen_audio.py` | Erzeugt `web/audio/*.mp3` (Sprachführer) mit eSpeak NG + MBROLA (erst Deutsch mit de4, dann Portugiesisch mit br3); nur nötig, wenn Sätze in `trip.json` → `phrases` neu/geändert sind (`apt-get install espeak-ng mbrola mbrola-br3 mbrola-de4`, `pip install lameenc`). Beim Veröffentlichen alte MP3-Pfade in `files` auf `null` setzen |
 | `IDEEN.md` | Ideen-Speicher: vorgemerkte Wünsche von Patrick (z. B. Strafen-Glücksrad) und Vorschläge; bei „mach X“ hier nachsehen |
-| `tools/build.py` | Baut `reisebild.svg`, `reisebild.png` und `web/brasilien-reise.html` neu |
+| `tools/build.py` | Baut `reisebild.svg`, `reisebild.png`, `web/brasilien-reise.html` und die Reise-App (`web/index.html`, `web/sw.js`, Manifest) neu |
 
-Generiert (nicht von Hand bearbeiten): `reisebild.svg`, `reisebild.png`, `web/brasilien-reise.html`, `web/mods/*.js` (privat: `web/private/mods/*.js`),
+Generiert (nicht von Hand bearbeiten): `reisebild.svg`, `reisebild.png`, `web/brasilien-reise.html`, `web/index.html`, `web/sw.js`, `web/manifest.webmanifest`, `web/mods/*.js` (privat: `web/private/mods/*.js`),
 `kalender/*.ics`, `brasilien-reise.pdf`.
 
 ## Aktualisieren
@@ -444,6 +444,18 @@ Test: `window.__kart` (`open`, `pause`, `resume`, `state`, `step(dt)`, `draw`, `
   **Langstrecken ruckelten:** Rechenzeit je Bild auf allen 9 Langstrecken ~5× so hoch wie auf den Kurzstrecken (Script 54 % statt 10 %, `g5/perf.py` misst je Strecke über CDP `Performance.getMetrics`); Ursache war das Hintergrundbild (10 Mio. Pixel) als Ganzes als Vorlage für jedes Bild. Jetzt wird `BG` nach dem Malen in Kacheln von 1024 px zerlegt (`BGT`, 2 px Überlappung gegen Kanten, `BGD` = alte Größe), gezeichnet werden nur die sichtbaren; das große Bild wird freigegeben. Langstrecken danach 10–12 % wie Kurzstrecken; Kanten geprüft (0 Fehlpixel bei Zoom 0,6–5,5 und Drehung). Test-Helfer `__kartTiles()`, `__kartBGimg` setzt aus den Kacheln zusammen.
   **Humor:** 16 statt 8 Takedown-Nachrufe (`TDTXT`), 26 statt 16 Sprüche für den Letzten (`ROAST`), Rennbericht mit neuen Anlässen (Fotofinish unter 0,3 s, Vorsprung über 8 s, Sieg im Schnee, Lieblingsopfer ab 3×, Zweiter, über 200 km/h, kein Item benutzt, keine Treffer) und je Anlass mehreren Fassungen (zufällig, damit nicht jedes Rennen gleich klingt). Abstands-Kasten unter der Minikarte mit denselben Namen wie die Platzierungsleiste (`rkName`, vorher z. B. „Flugb…“ statt „Stewardess“).
 - Ansager-Sätze dazu in `audio/kart4.mp3` (`kartvo[key].f = 4`: t_reveillon, t_sp, t_cristo, cut, ach, rival, rivalwin, gate, night); beim Veröffentlichen mitgeben.
+
+## Reise-App ohne Claude (seit 22.12.)
+
+Wunsch Patrick: auch Leute ohne Claude (Familie, Freunde) sollen die Seite wie eine App nutzen. `build_app()` in `tools/build.py` schreibt
+`web/index.html` (= öffentliche Seite mit `window.BR_APP = true`, Manifest, Service Worker), `web/manifest.webmanifest`, `web/sw.js` (Version = Prüfsumme;
+Grundausstattung vorgeladen: Seite, Module, Fotos, PDF, Sprachführer-MP3 mit Hash-Namen; Seite erst aus dem Netz, sonst Speicher; alles andere wird beim
+ersten Abruf gemerkt) und einmalig `web/icons/*.png` (`APP_ICON`). Veröffentlicht wird über GitHub Pages: `.github/workflows/pages.yml` stellt bei jedem
+Push auf `main` die Seite zusammen (ohne `ep<n>-*.mp3`-Einzelaufnahmen, mit PDF und Kalendern) → https://schuchpatrick-hub.github.io/Brasilien/
+(einmalig in den Repo-Einstellungen Pages → Source „GitHub Actions“ einschalten; die Pages-API ist über den Proxy gesperrt). Im App-Modus: Kasten `#app-note`
+(Installieren-Knopf über `beforeinstallprompt`, iPhone-Anleitung, ausblendbar `br26.appNote`), PDF-Knopf lädt die Datei direkt, keine PDF-Hinweise vor
+Funkloch-Strecken, Crew-Fotos (nur im Artifact) werden ausgeblendet. Alles mit `db`/`room`/`user` (Drinks, Spiele, Zeitkapsel, Live-Kart, Bestenliste)
+geht nur auf claude.ai; die Seite zeigt dort bereits „Offline-Ansicht“. Öffentlich per Link erreichbar (wie das Repo), `noindex`.
 
 ## Kalenderdateien
 
